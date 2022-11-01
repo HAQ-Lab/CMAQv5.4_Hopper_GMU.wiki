@@ -37,4 +37,25 @@ module load ioapi/3.2
 
 module list (check if these modules are available)
 
+6. change directory to CMAQ_REPO
+
+cd CMAQ_REPO/
+
+the bldit_project.csh script will automatically replicate the CMAQ folder structure and copy every build and run script out of the repository so that you may modify them freely without version control.
+
+In bldit_project.csh, modify the variable $CMAQ_HOME to identify the folder that you would like to install the CMAQ package under.
+
+
+vi bldit_project.csh (vi is is text editing command on linux)
+
+change follwoing line on bldit_project.csh file
+
+set CMAQ_HOME = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO
+
+save and quit using :wq command
+
+Run bldit_project.csh file.
+
+./bldit_project.csh
+
 
