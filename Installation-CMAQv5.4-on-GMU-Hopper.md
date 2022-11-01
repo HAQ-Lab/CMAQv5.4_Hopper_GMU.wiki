@@ -24,7 +24,7 @@ Steps:
 
     https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md
 
-Loading modules from Hopper cluster:
+Loading libraries from Hopper cluster:
 
     module reset
     module load gnu10/10.3.0-ya
@@ -32,7 +32,7 @@ Loading modules from Hopper cluster:
     module load ioapi/3.2
     module list 
 
-check if these modules are loaded
+check if these libraries are loaded
 
 6. change directory to CMAQ_REPO
 
@@ -99,8 +99,6 @@ we’ll link libraries from following path like this:
 these are the libraries that I installed following CMAQ's manual. Link can be found here:
 
     https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md 
-
-I am not sure if other group members can link these libraries from my project directory or not. If it doesn't work, you can install these libraries on your own following above manual.
 
 go to 
 
