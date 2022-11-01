@@ -25,11 +25,16 @@ If you want to install the required libraries on your own, you can follow these 
 
 https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md
 
+Loading modules from Hopper cluster:
 
 module reset
+
 module load gnu10/10.3.0-ya
+
 module load openmpi/4.1.2-4a
+
 module load ioapi/3.2
+
 module list (check if these modules are available)
 
 
