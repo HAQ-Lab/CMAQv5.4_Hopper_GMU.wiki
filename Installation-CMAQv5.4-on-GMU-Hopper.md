@@ -1,6 +1,35 @@
 ##Installation CMAQv5.4 on GMU Hopper
 
 Steps::
-1. First log in into Hopper cluster
-ssh -Y mrasel@hopper.orc.gmu.edu
+1. First log in into Hopper cluster using following command on terminal (MAC)
+
+ssh -Y your_gmu_netid@hopper.orc.gmu.edu
+password
+
+2. Go to a directory where you want to install CMAQ
+
+cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ
+
+3. create a directory and go inside of that directory
+
+mkdir test5.4
+cd test5.4/
+
+4. Cloning CMAQv5.4 repository
+
+git clone -b main https://github.com/USEPA/CMAQ.git CMAQ_REPO
+
+5. Loading required libraries that are alrady installed on Hopper cluster 
+
+If you want to install the required libraries on your own, you can follow these procedures from CMAQ website
+
+https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md
+
+
+module reset
+module load gnu10/10.3.0-ya
+module load openmpi/4.1.2-4a
+module load ioapi/3.2
+module list (check if these modules are available)
+
 
