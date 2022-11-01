@@ -12,15 +12,15 @@ Steps:
 3. create a directory and go inside of that directory
 
     mkdir test5.4
+    
     cd test5.4/
 
 4. Cloning CMAQv5.4 repository
 
     git clone -b main https://github.com/USEPA/CMAQ.git CMAQ_REPO
 
-5. Loading required libraries that are alrady installed on Hopper cluster 
+5. Loading required libraries that are alrady installed on Hopper cluster. If you want to install the required libraries on your own, you can follow these procedures from CMAQ website
 
-If you want to install the required libraries on your own, you can follow these procedures from CMAQ website
 
     https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md
 
@@ -39,7 +39,6 @@ check if these modules are loaded
     cd CMAQ_REPO/
 
 Here you'll see bldit_project.csh. The bldit_project.csh script will automatically replicate the CMAQ folder structure and copy every build and run script out of the repository so that you may modify them freely without version control.
-
 In bldit_project.csh, modify the variable $CMAQ_HOME to identify the folder that you would like to install the CMAQ package under.
 
 
