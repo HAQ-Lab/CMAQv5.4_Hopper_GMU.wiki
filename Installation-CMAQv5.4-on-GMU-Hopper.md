@@ -1,10 +1,11 @@
-#Installation CMAQv5.4 on GMU Hopper
+    Installation CMAQv5.4 on GMU Hopper
 
-Steps::
-1. First log in into Hopper cluster using following command on terminal (MAC)
 
-ssh -Y your_gmu_netid@hopper.orc.gmu.edu
-password
+Steps:
+    1. First log in into Hopper cluster using following command on terminal (MAC)
+
+    ssh -Y your_gmu_netid@hopper.orc.gmu.edu
+    password
 
 2. Go to a directory where you want to install CMAQ
 
@@ -65,7 +66,7 @@ go to case gcc section
 
 set environment like this by replacing existing ones:
 
-setenv IOAPI_MOD_DIR /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2
+        setenv IOAPI_MOD_DIR /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2
         setenv IOAPI_INCL_DIR /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2/include
         setenv IOAPI_LIB_DIR  /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2/lib
         setenv NETCDF_LIB_DIR /opt/sw/spack/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/netcdf-c-4.8.1-l3/lib
