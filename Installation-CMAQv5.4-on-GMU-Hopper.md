@@ -12,7 +12,6 @@ Steps:
 3. create a directory and go inside of that directory
 
     mkdir test5.4
-    
     cd test5.4/
 
 4. Cloning CMAQv5.4 repository
@@ -20,7 +19,6 @@ Steps:
     git clone -b main https://github.com/USEPA/CMAQ.git CMAQ_REPO
 
 5. Loading required libraries that are alrady installed on Hopper cluster. If you want to install the required libraries on your own, you can follow these procedures from CMAQ website
-
 
     https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md
 
@@ -103,14 +101,12 @@ these are the libraries that I installed following CMAQ's manual. Link can be fo
 go to 
 
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/lib/x86_64/gcc/netcdf/lib
-
     ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0/lib/* .
 
 
 8. compilation of CCTM, MCIP, ICON, BCON, Post processing scripts
 
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO
-
     ./config_cmaq.csh gcc (it should say compiler set to gcc)
 
 
