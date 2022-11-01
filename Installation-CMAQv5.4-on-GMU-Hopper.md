@@ -2,12 +2,12 @@
 Steps:
 1. First log in into Hopper cluster using following command on terminal (MAC)
 
-        ssh -Y your_gmu_netid@hopper.orc.gmu.edu 
-        password
+    ssh -Y your_gmu_netid@hopper.orc.gmu.edu 
+    password
 
 2. Go to a directory where you want to install CMAQ
 
-        cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ
+    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ
 
 3. create a directory and go inside of that directory
 
@@ -84,7 +84,6 @@ In line 178 insert following environment variables by replacing existing ones
 
 
 Save script and exit. Run config_cmaq.csh script.
-
 
     ./config_cmaq.csh gcc
 
@@ -171,8 +170,6 @@ It means success
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/calc_tmetric/scripts
 
     ./bldit_calc_tmetric.csh gcc
-
-
     ls BLD_calc_tmetric_v54_gcc/calc_tmetric_v54.exe
     BLD_calc_tmetric_v54_gcc/calc_tmetric_v54.exe
 
@@ -191,7 +188,6 @@ It means success
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/combine/scripts
 
     ./bldit_combine.csh gcc
-
     ls BLD_combine_v54_gcc/combine_v54.exe
     BLD_combine_v54_gcc/combine_v54.exe
 
@@ -200,7 +196,6 @@ It means success
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/sitecmp_dailyo3/scripts
 
     ./bldit_sitecmp_dailyo3.csh gcc
-
     ls BLD_sitecmp_dailyo3_v54_gcc/sitecmp_dailyo3_v54.exe
     BLD_sitecmp_dailyo3_v54_gcc/sitecmp_dailyo3_v54.exe
 
@@ -209,7 +204,6 @@ Success!!
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/writesite/scripts
 
     ./bldit_writesite.csh gcc
-
     ls BLD_writesite_v54_gcc/writesite_v54.exe
     BLD_writesite_v54_gcc/writesite_v54.exe
 
@@ -242,7 +236,6 @@ Only gfortran section will be modified and comment out portland group and intel 
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/PREP/mcip/src
 
     make clean
-
     make
 
 if you see mcip.exe then success
