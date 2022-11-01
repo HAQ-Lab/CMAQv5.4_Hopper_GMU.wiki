@@ -222,31 +222,29 @@ MCIP compilation
 
     vi Makefile
 
-modify like this:
+modify in gfortran section like this:
+
     #...gfortran
     FC      = gfortran
     NETCDF = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0
     IOAPI_ROOT = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/ioapi-3.2
     FFLAGS  = -O3 -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64gfort
-    #FFLAGS = -g -O0  \
-            -ffpe-trap='invalid','zero','overflow','underflow'  \
-            -I$(NETCDF)/include -I$(IOAPI_ROOT)/#Linux2_x86_64
-    #LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64 -lioapi  \
-                    -L$(NETCDF)/lib -lnetcdff -lnetcdf
-    LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64gfort -lioapi  \
-            -L$(NETCDF)/lib -lnetcdff -lnetcdf
+    #FFLAGS = -g -O0  \   -ffpe-trap='invalid','zero','overflow','underflow'  \ -I$(NETCDF)/include -I$(IOAPI_ROOT)/#Linux2_x86_64
+    #LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64 -lioapi  \ -L$(NETCDF)/lib -lnetcdff -lnetcdf
+    LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64gfort -lioapi  \  -L$(NETCDF)/lib -lnetcdff -lnetcdf
 
-Only gfortran section will be modified
+Only gfortran section will be modified and comment out portland group and intel compiler section.
 
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0/include
 
     ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-fortran-4.4.5-gcc9.3.0/include/* .
-
     ln -sf /opt/sw/spack/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/netcdf-fortran-4.5.3-4p/include/* .
 
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/PREP/mcip/src
 
-    make 
+    make clean
+
+    make
 
 if you see mcip.exe then success
 
