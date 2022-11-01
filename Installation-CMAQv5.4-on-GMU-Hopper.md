@@ -3,15 +3,19 @@ Steps:
 1. First log in into Hopper cluster using following command on terminal (MAC)
 
     ssh -Y your_gmu_netid@hopper.orc.gmu.edu 
+
     password
 
 2. Go to a directory where you want to install CMAQ
 
+
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ
+
 
 3. create a directory and go inside of that directory
 
     mkdir test5.4
+    
     cd test5.4/
 
 4. Cloning CMAQv5.4 repository
