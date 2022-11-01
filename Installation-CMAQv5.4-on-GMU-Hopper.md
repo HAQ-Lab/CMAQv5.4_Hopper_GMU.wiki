@@ -1,10 +1,11 @@
 
-Steps:
+# **Steps for CMAQ v5.4 installation on GMU Hopper cluster**
+
 1. First log in into Hopper cluster using following command on terminal (MAC)
 
-    ssh -Y your_gmu_netid@hopper.orc.gmu.edu 
+    ssh -Y your_gmu_netid@hopper.orc.gmu.edu
 
-    password
+    login password
 
 2. Go to a directory where you want to install CMAQ
 
@@ -22,9 +23,7 @@ Steps:
 
     git clone -b main https://github.com/USEPA/CMAQ.git CMAQ_REPO
 
-5. Loading required libraries that are alrady installed on Hopper cluster. If you want to install the required libraries on your own, you can follow these procedures from CMAQ website
-
-    https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md
+5. Loading required libraries that are alrady installed on Hopper cluster. If you want to install the required libraries on your own, you can follow these procedures from CMAQ website: [Link is here](https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md)
 
 Loading libraries from Hopper cluster:
 
