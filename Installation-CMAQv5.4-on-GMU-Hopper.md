@@ -42,12 +42,17 @@ check if these libraries are loaded
 6. change directory to CMAQ_REPO
 
     cd CMAQ_REPO/
+    pwd
+
+copy the path (like this: /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO)
 
 Here you'll see bldit_project.csh. The bldit_project.csh script will automatically replicate the CMAQ folder structure and copy every build and run script out of the repository so that you may modify them freely without version control.
 In bldit_project.csh, modify the variable $CMAQ_HOME to identify the folder that you would like to install the CMAQ package under.
 
 
-    vi bldit_project.csh (vi is is text editing command on linux)
+    vi bldit_project.csh 
+
+vi is is text editing command on linux
 
 change follwoing line on bldit_project.csh file
 
@@ -96,63 +101,93 @@ It should say: compiler set to gcc
 
 Linking libraries to lib folder.
 
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/lib/x86_64/gcc
+    cd ./lib/x86_64/gcc
+    
+    rm -r * 
 
-we’ll link libraries from following path like this:
+This will remove all files and folders inside gcc directory.
+
+Now, we’ll link libraries from the following path like this:
 
     ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/CMAQ_REPO/lib/x86_64/gcc/* .
+
 these are the libraries that I installed following CMAQ's manual. Link can be found here:
 
     https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md 
 
 go to 
 
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/lib/x86_64/gcc/netcdf/lib
+    cd ./netcdf/lib
     ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0/lib/* .
 
 
 8. compilation of CCTM, MCIP, ICON, BCON, Post processing scripts
 
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO
-    ./config_cmaq.csh gcc (it should say compiler set to gcc)
+    ./config_cmaq.csh gcc 
+
+it should say compiler set to gcc
 
 
 CCTM compilation: 
 
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/CCTM/scripts
+    cd ./CCTM/scripts
     ./bldit_cctm.csh gcc
 
 Check like this:
 
     ls BLD_CCTM_v54_gcc/CCTM_v54.exe
 
-if you see CCTM_v54.exe then cctm compilation success
+**if you see CCTM_v54.exe then cctm compilation success**
 
 ICON compilation:
 
 go to
 
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/PREP/icon/scripts
+    cd ../../../CMAQ_REPO/PREP/icon/scripts/
 
     ./bldit_icon.csh gcc
 
     ls BLD_ICON_v54_gcc/ICON_v54.exe 
-    
+  
+If you see:
+
     BLD_ICON_v54_gcc/ICON_v54.exe
 
-It means success
+**It means success ICON compilation**
 
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/PREP/bcon/scripts 
+    cd ../../../PREP/bcon/scripts/
 
     ./bldit_bcon.csh gcc
 
     ls BLD_BCON_v54_gcc/BCON_v54.exe
-    
+
+ If you see:   
+
     BLD_BCON_v54_gcc/BCON_v54.exe
 
 It means success compiling BCON
 
 
+MCIP compilation
+
+    cd ../../../PREP/mcip/src/
+
+    vi Makefile
+
+modify in gfortran section like this (line 38):
+
+    #...gfortran
+
+
+
+Only gfortran section will be modified and comment out portland group and intel compiler section.
+
+    make clean
+    make
+    ls
+
+if you see mcip.exe then success
 
 Postprocessing tools compilation
 
@@ -210,36 +245,6 @@ Success!!
 
 Success!!
 
-MCIP compilation
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/PREP/mcip/src
-
-    vi Makefile
-
-modify in gfortran section like this:
-
-    #...gfortran
-    FC      = gfortran
-    NETCDF = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0
-    IOAPI_ROOT = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/ioapi-3.2
-    FFLAGS  = -O3 -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64gfort
-    #FFLAGS = -g -O0  \   -ffpe-trap='invalid','zero','overflow','underflow'  \ -I$(NETCDF)/include -I$(IOAPI_ROOT)/#Linux2_x86_64
-    #LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64 -lioapi  \ -L$(NETCDF)/lib -lnetcdff -lnetcdf
-    LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64gfort -lioapi  \  -L$(NETCDF)/lib -lnetcdff -lnetcdf
-
-Only gfortran section will be modified and comment out portland group and intel compiler section.
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0/include
-
-    ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-fortran-4.4.5-gcc9.3.0/include/* .
-    ln -sf /opt/sw/spack/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/netcdf-fortran-4.5.3-4p/include/* .
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/PREP/mcip/src
-
-    make clean
-    make
-
-if you see mcip.exe then success
 
 
 
