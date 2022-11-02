@@ -200,63 +200,6 @@ Only gfortran section will be modified and comment out portland group and intel 
 
 if you see mcip.exe then success
 
-Postprocessing tools compilation
-
-Go to
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/hr2day/scripts
-
-    ./bldit_hr2day.csh gcc
-
-    ls BLD_hr2day_v54_gcc/hr2day_v54.exe
-    BLD_hr2day_v54_gcc/hr2day_v54.exe
-
-It means success
 
 
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/calc_tmetric/scripts
-
-    ./bldit_calc_tmetric.csh gcc
-    ls BLD_calc_tmetric_v54_gcc/calc_tmetric_v54.exe
-    BLD_calc_tmetric_v54_gcc/calc_tmetric_v54.exe
-
-It means success
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/sitecmp/scripts
-
-    ./bldit_sitecmp.csh gcc
-
-
-    ls BLD_sitecmp_v54_gcc/sitecmp_v54.exe
-    BLD_sitecmp_v54_gcc/sitecmp_v54.exe
-
-It means success
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/combine/scripts
-
-    ./bldit_combine.csh gcc
-    ls BLD_combine_v54_gcc/combine_v54.exe
-    BLD_combine_v54_gcc/combine_v54.exe
-
-It means success
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/sitecmp_dailyo3/scripts
-
-    ./bldit_sitecmp_dailyo3.csh gcc
-    ls BLD_sitecmp_dailyo3_v54_gcc/sitecmp_dailyo3_v54.exe
-    BLD_sitecmp_dailyo3_v54_gcc/sitecmp_dailyo3_v54.exe
-
-Success!!
-
-    cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO/POST/writesite/scripts
-
-    ./bldit_writesite.csh gcc
-    ls BLD_writesite_v54_gcc/writesite_v54.exe
-    BLD_writesite_v54_gcc/writesite_v54.exe
-
-Success!!
-
-
-
-
-END of CMAQ installation
+**END of CMAQ v5.4 installation**
