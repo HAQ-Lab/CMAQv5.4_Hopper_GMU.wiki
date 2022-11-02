@@ -178,6 +178,17 @@ MCIP compilation
 modify in gfortran section like this (line 38):
 
     #...gfortran
+FC      = gfortran
+NETCDF = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0
+IOAPI_ROOT = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/ioapi-3.2
+FFLAGS  = -O3 -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64gfort
+#FFLAGS = -g -O0  \
+          -ffpe-trap='invalid','zero','overflow','underflow'  \
+          -I$(NETCDF)/include -I$(IOAPI_ROOT)/#Linux2_x86_64
+#LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64 -lioapi  \
+                -L$(NETCDF)/lib -lnetcdff -lnetcdf
+LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64gfort -lioapi  \
+          -L$(NETCDF)/lib -lnetcdff -lnetcdf
 
 
 
