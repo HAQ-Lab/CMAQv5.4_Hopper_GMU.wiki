@@ -2,31 +2,35 @@
 # **Steps for CMAQ v5.4 installation on GMU Hopper cluster**
 
 1. First log in into Hopper cluster using following command on terminal (MAC)
+```
+  ssh -Y your_gmu_netid@hopper.orc.gmu.edu
 
-  `ssh -Y your_gmu_netid@hopper.orc.gmu.edu`
+  login password
+```
+2. Go to a directory where you want to install CMAQ. I'm using my project directory here.
 
-   `login password`
-
-2. Go to a directory where you want to install CMAQ
-
-``
+```
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ
-``
+```
 
 3. create a directory and go inside of that directory
+```
+    mkdir test5.4
 
-    `mkdir test5.4`
-    
-   ` cd test5.4/`
-
+    cd test5.4/
+```
 4. Cloning CMAQv5.4 repository
 
-   ` git clone -b main https://github.com/USEPA/CMAQ.git CMAQ_REPO`
+   ```
+   git clone -b main https://github.com/USEPA/CMAQ.git CMAQ_REPO
+   
+   ```
 
 5. Loading required libraries that are alrady installed on Hopper cluster. If you want to install the required libraries on your own, you can follow these procedures from CMAQ website: [Link is here](https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md)
 
 Loading libraries from Hopper cluster:
 
+```
     module reset
 
     module load gnu10/10.3.0-ya
@@ -37,41 +41,55 @@ Loading libraries from Hopper cluster:
 
     module list
 
-check if these libraries are loaded
+```
+check if the above libraries (gcc, openmpi, ioapi, netcdf, netcdff) are loaded
 
 6. change directory to CMAQ_REPO
 
+```
     cd CMAQ_REPO/
-    pwd
 
-copy the path (like this: /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO)
+    pwd
+```
+copy the path (for example, path will look like this: /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO)
 
 Here you'll see bldit_project.csh. The bldit_project.csh script will automatically replicate the CMAQ folder structure and copy every build and run script out of the repository so that you may modify them freely without version control.
 In bldit_project.csh, modify the variable $CMAQ_HOME to identify the folder that you would like to install the CMAQ package under.
 
-
+```
     vi bldit_project.csh 
 
-vi is is text editing command on linux
+```
+vi is a text editing command on linux
 
-change follwoing line on bldit_project.csh file
+change follwoing line on bldit_project.csh file 
+Some basic VI command: i-->insert any text, :wq--> save and quit, :q!--> quit without saving
 
+```
     set CMAQ_HOME = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO
 
+```
 save and quit using :wq command
 
 Run bldit_project.csh file.
 
+```
     ./bldit_project.csh
+
+```
 
 7. Setting library path in config_cmaq.csh file
 
+```
     vi config_cmaq.csh
+
+```
 
 go to case gcc section
 
 set environment like this by replacing existing ones:
 
+```
     setenv IOAPI_MOD_DIR /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2
     setenv IOAPI_INCL_DIR /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2/include
     setenv IOAPI_LIB_DIR  /opt/sw/other/apps/linux-rhel8-x86_64_v2/gcc-10.3.0-openmpi-4.1.2/ioapi/3.2/lib
@@ -83,85 +101,107 @@ set environment like this by replacing existing ones:
     setenv MPI_INCL_DIR /opt/sw/spack/apps/linux-rhel8-x86_64_v2/gcc-10.3.0/openmpi-4.1.2-4a/include
     setenv MPI_LIB_DIR /opt/sw/spack/apps/linux-rhel8-x86_64_v2/gcc-10.3.0/openmpi-4.1.2-4a/lib
 
+```
 
-In line 178 insert following environment variables by replacing existing ones
+Change following environment variables by replacing existing ones
 
+```
     setenv myFFLAGS "-w -fallow-argument-mismatch -ffixed-form -ffixed-line-length-132 -funroll-loops -finit-character=32"
     setenv myFRFLAGS "-ffree-form -ffree-line-length-none -funroll-loops -finit-character=32"
     setenv myCFLAGS "-w -fallow-argument-mismatch -O2 "
     setenv myLINK_FLAG  "-fopenmp" #openMP not supported w/ CMAQ
     setenv extra_lib ""
 
+```
 
 Save script and exit. Run config_cmaq.csh script.
 
+```
     ./config_cmaq.csh gcc
 
+```
 It should say: compiler set to gcc
 
 Linking libraries to lib folder.
 
+```
     cd ./lib/x86_64/gcc
     
     rm -r * 
+
+```
 
 This will remove all files and folders inside gcc directory.
 
 Now, we’ll link libraries from the following path like this:
 
+```
+
     ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/CMAQ_REPO/lib/x86_64/gcc/* .
 
+```
 these are the libraries that I installed following CMAQ's manual. Link can be found here:
 
     https://github.com/USEPA/CMAQ/blob/main/DOCS/Users_Guide/Tutorials/CMAQ_UG_tutorial_build_library_gcc.md 
 
 go to 
 
+```
     cd ./netcdf/lib
     ln -sf /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0/lib/* .
 
+```
 
 8. compilation of CCTM, MCIP, ICON, BCON, Post processing scripts
 
+```
     cd /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/test5.4/CMAQ_REPO
     ./config_cmaq.csh gcc 
+
+```
 
 it should say compiler set to gcc
 
 
-CCTM compilation: 
+**CCTM compilation**
 
+```
     cd ./CCTM/scripts
     ./bldit_cctm.csh gcc
+```
+Check compilation file like this:
 
-Check like this:
-
+```
     ls BLD_CCTM_v54_gcc/CCTM_v54.exe
+```
 
 **if you see CCTM_v54.exe then cctm compilation success**
 
-ICON compilation:
+**ICON compilation**
 
 go to
 
+```
     cd ../../../CMAQ_REPO/PREP/icon/scripts/
 
     ./bldit_icon.csh gcc
 
     ls BLD_ICON_v54_gcc/ICON_v54.exe 
-  
-If you see:
 
-    BLD_ICON_v54_gcc/ICON_v54.exe
+```
+If you see BLD_ICON_v54_gcc/ICON_v54.exe
 
 **It means success ICON compilation**
 
+***BCON Compilation ***
+
+```
     cd ../../../PREP/bcon/scripts/
 
     ./bldit_bcon.csh gcc
 
     ls BLD_BCON_v54_gcc/BCON_v54.exe
-
+```
  If you see:   
 
     BLD_BCON_v54_gcc/BCON_v54.exe
@@ -169,15 +209,18 @@ If you see:
 It means success compiling BCON
 
 
-MCIP compilation
+**MCIP compilation**
 
+```
     cd ../../../PREP/mcip/src/
 
     vi Makefile
 
-modify in gfortran section like this (line 38):
+```
+modify gfortran section like this (line 38):
 
-    #...gfortran
+```
+#...gfortran
 FC      = gfortran
 NETCDF = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/netcdf-c-4.7.0-gcc9.3.0
 IOAPI_ROOT = /projects/HAQ_LAB/mrasel/cmaq/Build_CMAQ/5.4/LIBRARIES/ioapi-3.2
@@ -189,14 +232,16 @@ FFLAGS  = -O3 -I$(NETCDF)/include -I$(IOAPI_ROOT)/Linux2_x86_64gfort
                 -L$(NETCDF)/lib -lnetcdff -lnetcdf
 LIBS    = -L$(IOAPI_ROOT)/Linux2_x86_64gfort -lioapi  \
           -L$(NETCDF)/lib -lnetcdff -lnetcdf
-
+```
 
 
 Only gfortran section will be modified and comment out portland group and intel compiler section.
 
+```
     make clean
     make
     ls
+```
 
 if you see mcip.exe then success
 
